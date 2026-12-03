@@ -10,20 +10,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
 const typeColor = {
     bug: "#26de81",
-    dragon: "#ffeaa7",
-    electric: "#fed330",
+    dark: "#595365",
+    dragon: "#096dc3",
+    electric: "#e0b400",
     fairy: "#ff0069",
     fighting: "#30336b",
     fire: "#f0932b",
-    flying: "#81ecec",
+    flying: "#5b9bd5",
     grass: "#00b894",
-    ground: "#efb549",
+    ground: "#d9922b",
     ghost: "#a55eea",
-    ice: "#74b9ff",
+    ice: "#4da3e6",
     normal: "#95afc0",
     poison: "#6c5ce7",
     psychic: "#a29bfe",
     rock: "#2d3436",
+    steel: "#5a8fa1",
     water: "#0190ff"
 }
 
@@ -57,7 +59,7 @@ generateCard = (data) => {
     const statDefense = data.stats[2].base_stat;
     const statSpeed = data.stats[5].base_stat;
 
-    const themeColor = typeColor[data.types[0].type.name];
+    const themeColor = typeColor[data.types[0].type.name] || "#95afc0";
 
     card.innerHTML = `
     <p class="hp">
@@ -101,6 +103,7 @@ let appendTypes = (types) => {
         let span = document.createElement("SPAN");
         span.classList.add("poke-type");
         span.textContent = item.type.name;
+        span.style.backgroundColor = typeColor[item.type.name] || "#95afc0";
         document.querySelector(".types").appendChild(span);
     });
 
@@ -109,9 +112,6 @@ let appendTypes = (types) => {
 let styleCard = (color) => {
     card.style.background = `radial-gradient(
         circle at 50% 0%, ${color} 36%, #efffff 36%)`;
-    card.querySelectorAll(".types span").forEach((typeColor) => {
-        typeColor.style.backgroundColor = color;
-    });
 };
 
 inputBox.onkeyup = () => {

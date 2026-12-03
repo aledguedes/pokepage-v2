@@ -6,11 +6,18 @@
     box-sizing: border-box;
 }
 
-body,
 html {
     font-family: "Montserrat", sans-serif;
     width: 100%;
     height: 100%;
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    width: 100%;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 .mt-2 {
@@ -47,7 +54,7 @@ html {
     height: 80px;
     justify-content: space-between;
     align-items: center;
-    padding: 0.75em;
+    padding: 0.75em 0;
     margin-bottom: 0.8rem;
     background-color: #333;
     color: #FFF;
@@ -59,16 +66,15 @@ html {
 }
 
 .left {
-    width: 25%;
+    width: auto;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0;
-    width: 75%;
-    padding: 0 3rem;
+    flex: 1;
+    padding: 0 0 0 1.5rem;
 }
 
 .first_nav {
@@ -187,15 +193,24 @@ input {
 }
 
 /* CARD */
+.details-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+
 .card-container {
-    width: 280px;
-    border: 1px;
+    width: 100%;
+    max-width: 320px;
     position: relative;
     margin: 0 auto;
 }
 
 #card {
-    position: absolute;
+    position: relative;
     width: 100%;
     padding: 30px 20px;
     box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15);
@@ -242,6 +257,8 @@ input {
     padding: 5px 20px;
     border-radius: 20px;
     color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(0, 0, 0, 0.12);
 }
 
 .stats {
@@ -261,10 +278,6 @@ input {
 
 /* NAVBAR */
 @media screen and (max-width: 576px) {
-    .navbar {
-        padding: 0 2rem;
-    }
-
     .first_nav img {
         width: 35px;
         height: 35px;
@@ -275,120 +288,7 @@ input {
     }
 }
 
-/* CARDS */
-@media (min-width: 1200px) {
-    .container.wide {
-        --mx-width: 1720px;
-        --gutter: 40px;
-    }
-}
-
-@media screen and (max-width: 992px) {
-    .grid {
-        --grid-col: 300px;
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    }
-}
-
 @media screen and (max-width: 767px) {
-    .grid {
-        --grid-col: 300px;
-        grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-col), 100%), 1fr));
-    }
-
-    .icon-menu {
-        display: block;
-    }
-
-    .nav-links {
-        padding: 0 1rem;
-        justify-content: end;
-    }
-
-    .nav-links {
-        display: none;
-    }
-
-    .nav-links.active {
-        display: block;
-        flex-direction: column;
-        position: absolute;
-        width: 100%;
-        background-color: #333;
-        padding: 25px;
-        top: 100%;
-        left: 0;
-        min-height: 200px;
-        width: 100%;
-    }
-
-    .search-box {
-        width: 100%;
-        max-width: 100%;
-    }
-
-    .link_itens {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .link_itens li {
-        padding: 12px 0;
-    }
-}
-
-/* NAVBAR */
-@media screen and (max-width: 576px) {
-    .navbar {
-        padding: 0 2rem;
-    }
-
-    .first_nav img {
-        width: 35px;
-        height: 35px;
-    }
-
-    .navbar-title span {
-        font-size: 25px;
-    }
-
-    .container {
-        --mx-width: 576px;
-        --gutter: 100px;
-    }
-}
-
-/* CARDS */
-@media (min-width: 1200px) {
-    .container.wide {
-        --mx-width: 1720px;
-        --gutter: 40px;
-    }
-}
-
-@media screen and (max-width: 992px) {
-    .grid {
-        --grid-col: 300px;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    }
-
-    .container {
-        --mx-width: 860px;
-        --gutter: 40px;
-    }
-}
-
-@media screen and (max-width: 767px) {
-    .grid {
-        --grid-col: 250px;
-        grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-col), 100%), 1fr));
-    }
-
-    .container {
-        --mx-width: 768px;
-        --gutter: 40px;
-    }
-
     .icon-menu {
         display: block;
     }
@@ -428,12 +328,5 @@ input {
 
     .link_itens li {
         padding: 12px 0;
-    }
-}
-
-@media (min-width: 1200px) {
-    .container {
-        --mx-width: 1720px;
-        --gutter: 40px;
     }
 }
