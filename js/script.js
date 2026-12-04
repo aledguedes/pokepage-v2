@@ -2,18 +2,12 @@ const pokemons = document.querySelector("#pokemons");
 const pagination = document.querySelector("#pagination");
 const inputBox = document.getElementById("input-box");
 const resultsBox = document.querySelector(".result-box");
-const btnMenu = document.getElementById("toggleMenu");
-const navLink = document.getElementById("navLinks");
 
 const ITEMS_PER_PAGE = 24;
 let currentPage = 1;
 let totalPages = 1;
 let activeRequestId = 0;
 let isSearchActive = false;
-
-btnMenu.addEventListener('click', () => {
-    navLink.classList.toggle('active');
-})
 
 inputBox.onkeyup = () => {
     let result = [];
@@ -90,10 +84,6 @@ const generateDynamicCSS = () => {
 const dynamicStyles = document.createElement('style');
 dynamicStyles.innerHTML = generateDynamicCSS();
 document.head.appendChild(dynamicStyles);
-
-function gerarNumeroAleatorio(x) {
-    return Math.floor(Math.random() * x) + 1;
-}
 
 const getInitialPage = () => {
     const params = new URLSearchParams(window.location.search);
@@ -280,22 +270,6 @@ const fetchPokemons = async (page = 1, scrollTop = false, pushHistory = false) =
     }
 }
 
-const goToDetails = async (pokemonId) => {
-    // getPokemons(id, true);
-    console.log('goToDetails', pokemonId)
-    window.location.href = 'details.html?pokedex=' + pokemonId; ""
-}
-
-const getPokemons = async (id, crtl) => {
-    const url = `https://pokeapi.co/api/v2/pokemon/${id}`;
-    const resp = await fetch(url);
-    const data = await resp.json();
-
-    if (crtl) { console.log('to local storage', data) }
-
-    !crtl ? createPokemonCard(data, false) : localStorage.setItem('poke-api', JSON.stringify(data));
-}
-
 display = (result) => {
     const content = result.map((list) => {
         return `<li onclick=selectedInput(this) value='${list}'>` + list + "</li>";
@@ -343,7 +317,6 @@ const createPokemonCard = (poke, ctrl) => {
     const pokeTypes = poke.types.map(p => p.type.name);
 
     const type = mainTypes.find(type => pokeTypes.indexOf(type) > -1) || 'normal';
-    const color = colors[type];
 
     card.classList.add(type);
 
@@ -367,24 +340,17 @@ const createPokemonCard = (poke, ctrl) => {
                  ${typesInnerHTML}
             </ul>
 
-            <div class="text-end mt-2 text-center">
-                <a href="details.html?pokedex=${poke.id}" onclick="goToDetails(${poke.id}); return false;" class="poke-fs12 link-light cursor">VER</a>
+            <div class="mt-2 text-center">
+                <a href="details.html?pokedex=${poke.id}" class="poke-fs12 link-light">VER</a>
             </div>
         </div>
-        <div class="w-50 poke-img center-image">
+        <div class="w-50 poke-img">
             <img class="poke-img" src="${imgSrc}" alt="${name}">
         </div>
     `;
 
     card.innerHTML = pokemnInnerHTML;
     pokemons.appendChild(card);
-}
-
-function redirectToDetails(pokemonId) {
-    // Adicione aqui a lógica de redirecionamento para a página de detalhes
-    // Por exemplo, você pode usar window.location.href ou outras formas de navegação
-    console.log('Redirecionar para detalhes do Pokémon com ID:', pokemonId);
-    // window.location.href = 'details.html?pokedex_id=' + pokemonId;
 }
 
 window.addEventListener('popstate', () => {
